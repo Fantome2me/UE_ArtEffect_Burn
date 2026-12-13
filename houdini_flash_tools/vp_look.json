@@ -1,0 +1,27 @@
+{
+ "ok": [
+  "showMaterials",
+  "setAmbientOcclusion",
+  "setBloom",
+  "setBloomIntensity",
+  "setBloomThreshold",
+  "setBloomScale",
+  "setHdrRendering",
+  "setDisplayTextures",
+  "display UE_Lightning",
+  "display UE_AR_Rifle",
+  "current node",
+  "frame all",
+  "redraw"
+ ],
+ "fail": [
+  "setShadowQuality: in method 'GeometryViewportSettings_setShadowQuality', argument 2 of type 'HOM_EnumValue &'",
+  "setTransparencyQuality: in method 'GeometryViewportSettings_setTransparencyQuality', argument 2 of type 'HOM_EnumValue &'",
+  "setMaterialUpdate: in method 'GeometryViewportSettings_setMaterialUpdate', argument 2 of type 'HOM_EnumValue &'"
+ ],
+ "after": {
+  "showingMaterials": true,
+  "getBloom": true,
+  "bloomIntensity": 0.85
+ }
+}

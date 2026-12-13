@@ -1,0 +1,11 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UE_ArtEffect_BurnEditor Win64 Development -Project=E:\UE_ArtEffect_Burn\UE_ArtEffect_Burn.uproject -WaitMutex -FromMsBuild
+Log file: C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (14 physical cores, 20 logical cores)
+  Executing up to 14 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Unable to build while Live Coding is active. Exit the editor and game, or press Ctrl+Alt+F11 if iterating on code in the editor or game
+
+Result: Failed (OtherCompilationError)
+Total execution time: 0.72 seconds
+Trace written to file C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Trace.uba with size 2.4kb

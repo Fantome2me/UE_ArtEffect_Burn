@@ -1,0 +1,86 @@
+{
+  "/Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase": {
+    "beam_light_end": [
+      "hidden"
+    ],
+    "beam_volume_post_process": [
+      "hidden"
+    ],
+    "laser_beam": [
+      "hidden"
+    ],
+    "laser_beam_cross": [
+      "hidden"
+    ],
+    "laser_bolt_mesh": [
+      "hidden"
+    ],
+    "laser_bolt_trail": [
+      "hidden"
+    ],
+    "spawn_muzzle_fx": true
+  },
+  "/Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher": {
+    "beam_light_end": [
+      "hidden"
+    ],
+    "beam_volume_post_process": [
+      "hidden"
+    ],
+    "laser_beam": [
+      "hidden"
+    ],
+    "laser_beam_cross": [
+      "hidden"
+    ],
+    "laser_bolt_mesh": [
+      "hidden"
+    ],
+    "laser_bolt_trail": [
+      "hidden"
+    ],
+    "spawn_muzzle_fx": false
+  },
+  "/Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol": {
+    "beam_light_end": [
+      "hidden"
+    ],
+    "beam_volume_post_process": [
+      "hidden"
+    ],
+    "laser_beam": [
+      "hidden"
+    ],
+    "laser_beam_cross": [
+      "hidden"
+    ],
+    "laser_bolt_mesh": [
+      "hidden"
+    ],
+    "laser_bolt_trail": [
+      "hidden"
+    ],
+    "spawn_muzzle_fx": false
+  },
+  "/Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle": {
+    "beam_light_end": [
+      "hidden"
+    ],
+    "beam_volume_post_process": [
+      "hidden"
+    ],
+    "laser_beam": [
+      "hidden"
+    ],
+    "laser_beam_cross": [
+      "hidden"
+    ],
+    "laser_bolt_mesh": [
+      "hidden"
+    ],
+    "laser_bolt_trail": [
+      "hidden"
+    ],
+    "spawn_muzzle_fx": false
+  }
+}

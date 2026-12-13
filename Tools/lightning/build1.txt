@@ -1,0 +1,71 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UE_ArtEffect_BurnEditor Win64 Development -Project=E:\UE_ArtEffect_Burn\UE_ArtEffect_Burn.uproject -WaitMutex -FromMsBuild
+Log file: C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (14 physical cores, 20 logical cores)
+  Executing up to 14 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+Building UE_ArtEffect_BurnEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\ue\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35216 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from UE_ArtEffect_Burn unity file: ArtEffectCrosshairHUD.cpp, UE_ArtEffect_Burn.cpp, UE_ArtEffect_BurnCameraManager.cpp, UE_ArtEffect_BurnCharacter.cpp, UE_ArtEffect_BurnGameMode.cpp, UE_ArtEffect_BurnPlayerController.cpp, HorrorCharacter.cpp, HorrorGameMode.cpp, HorrorPlayerController.cpp, HorrorUI.cpp, LeanCameraModifier.cpp, ShooterCharacter.cpp, ShooterGameMode.cpp, ShooterPlayerController.cpp, EnvQueryContext_Target.cpp, ShooterAIController.cpp, ShooterNPC.cpp, ShooterNPCSpawner.cpp, ShooterStateTreeUtility.cpp, ShooterBulletCounterUI.cpp, ShooterUI.cpp, LightningArcComponent.cpp, ShooterHUD.cpp, ShooterPickup.cpp, ShooterProjectile.cpp, ShooterWeapon.cpp, ShooterWeaponHolder.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 4 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 31.84 GB physical, 28.07 GB/63.68 GB committed
+  UBA Storage capacity 40 GB
+[1/4] Compile [x64] LightningArcComponent.cpp
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(24,25): error C2511: “ULightningArcComponent::ULightningArcComponent(void)”:“ULightningArcComponent”中没有找到重载的成员函数
+ULightningArcComponent::ULightningArcComponent()
+                        ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.h(27,29): note: 参见“ULightningArcComponent”的声明
+class UE_ARTEFFECT_BURN_API ULightningArcComponent : public UProceduralMeshComponent
+                            ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(29,2): error C2352: “UPrimitiveComponent::SetCollisionProfileName”: 调用非静态成员函数需要一个对象
+	SetCollisionProfileName(TEXT("NoCollision"));
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\PrimitiveComponent.h(2036,26): note: 参见“UPrimitiveComponent::SetCollisionProfileName”的声明
+	ENGINE_API virtual void SetCollisionProfileName(FName InCollisionProfileName, bool bUpdateOverlaps=true);
+	                        ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(30,2): error C2352: “UPrimitiveComponent::SetCollisionEnabled”: 调用非静态成员函数需要一个对象
+	SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\PrimitiveComponent.h(2026,26): note: 参见“UPrimitiveComponent::SetCollisionEnabled”的声明
+	ENGINE_API virtual void SetCollisionEnabled(ECollisionEnabled::Type NewType);
+	                        ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(31,2): error C2352: “UPrimitiveComponent::SetGenerateOverlapEvents”: 调用非静态成员函数需要一个对象
+	SetGenerateOverlapEvents(false);
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\PrimitiveComponent.h(418,18): note: 参见“UPrimitiveComponent::SetGenerateOverlapEvents”的声明
+	ENGINE_API void SetGenerateOverlapEvents(bool bInGenerateOverlapEvents);
+	                ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(32,2): error C2352: “UPrimitiveComponent::SetCastShadow”: 调用非静态成员函数需要一个对象
+	SetCastShadow(false);
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\PrimitiveComponent.h(1965,18): note: 参见“UPrimitiveComponent::SetCastShadow”的声明
+	ENGINE_API void SetCastShadow(bool NewCastShadow);
+	                ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(33,2): error C2352: “USceneComponent::SetVisibility”: 调用非静态成员函数需要一个对象
+	SetVisibility(false);
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\SceneComponent.h(917,7): note: 参见“USceneComponent::SetVisibility”的声明
+	void SetVisibility(bool bNewVisibility, bool bPropagateToChildren=false)
+	     ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(37,2): error C2597: 对非静态成员“USceneComponent::bUseAttachParentBound”的非法引用
+	bUseAttachParentBound = true;
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\SceneComponent.h(236,8): note: 参见“USceneComponent::bUseAttachParentBound”的声明
+	uint8 bUseAttachParentBound:1;
+	      ^
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(40,2): error C2597: 对非静态成员“UPrimitiveComponent::bOnlyOwnerSee”的非法引用
+	bOnlyOwnerSee = true;
+	^
+D:\ue\UE_5.8\Engine\Source\Runtime\Engine\Classes\Components\PrimitiveComponent.h(501,8): note: 参见“UPrimitiveComponent::bOnlyOwnerSee”的声明
+	uint8 bOnlyOwnerSee:1;
+	      ^
+Total time in Unreal Build Accelerator local executor: 0.45 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 1.16 seconds
+Trace written to file C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Trace.uba with size 8.1kb

@@ -1,0 +1,9 @@
+loaded <Object '/Game/Effect/Lightning/M_LightningArc.M_LightningArc' (0x00000194E9986200) Class 'Material'>
+expressions: ['MaterialExpressionConstant3Vector:MaterialExpressionConstant3Vector_0', 'MaterialExpressionScalarParameter:MaterialExpressionScalarParameter_0', 'MaterialExpressionMultiply:MaterialExpressionMultiply_0']
+  colour <Struct 'LinearColor' (0x00000194EBA5F6A8) {r: 0.300000, g: 0.600000, b: 1.000000, a: 1.000000}>
+    ->  (0.08, 0.32, 1.0)
+  scalar param Intensity old 2.0
+    ->  2.2
+recompile []
+saved True
+statistics <Struct 'MaterialStatistics' (0x0000019519AF2120) {num_vertex_shader_instructions: 0, num_pixel_shader_instructions: 0, num_samplers: 0, num_vertex_texture_samples: 0, num_pixel_texture_samples: 0, num_virtual_texture_samples: 0, num_uv_scalars: 0, num_interpolator_scalars: 0}>

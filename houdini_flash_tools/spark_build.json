@@ -1,0 +1,119 @@
+{
+ "errors": [],
+ "frames": {
+  "1": {
+   "spark_pts": 85,
+   "spark_chains": 11,
+   "spark_msgs": [],
+   "tube_pts": 5574,
+   "bbox": [
+    -0.056,
+    -0.023,
+    0.079,
+    0.114,
+    0.184,
+    0.392
+   ]
+  },
+  "20": {
+   "spark_pts": 140,
+   "spark_chains": 18,
+   "spark_msgs": [],
+   "tube_pts": 6942,
+   "bbox": [
+    -0.063,
+    -0.023,
+    0.075,
+    0.118,
+    0.184,
+    0.397
+   ]
+  },
+  "50": {
+   "spark_pts": 85,
+   "spark_chains": 11,
+   "spark_msgs": [],
+   "tube_pts": 5376,
+   "bbox": [
+    0.009,
+    -0.019,
+    0.096,
+    0.118,
+    0.173,
+    0.388
+   ]
+  },
+  "80": {
+   "spark_pts": 265,
+   "spark_chains": 32,
+   "spark_msgs": [],
+   "tube_pts": 7086,
+   "bbox": [
+    -0.043,
+    0.001,
+    0.107,
+    0.112,
+    0.165,
+    0.417
+   ]
+  },
+  "110": {
+   "spark_pts": 225,
+   "spark_chains": 29,
+   "spark_msgs": [],
+   "tube_pts": 5688,
+   "bbox": [
+    -0.051,
+    -0.025,
+    0.083,
+    0.115,
+    0.165,
+    0.394
+   ]
+  },
+  "145": {
+   "spark_pts": 140,
+   "spark_chains": 18,
+   "spark_msgs": [],
+   "tube_pts": 4842,
+   "bbox": [
+    -0.082,
+    -0.05,
+    0.075,
+    0.117,
+    0.159,
+    0.389
+   ]
+  },
+  "155": {
+   "spark_pts": 110,
+   "spark_chains": 13,
+   "spark_msgs": [],
+   "tube_pts": 7968,
+   "bbox": [
+    -0.082,
+    -0.05,
+    0.075,
+    0.117,
+    0.184,
+    0.392
+   ]
+  },
+  "160": {
+   "spark_pts": 95,
+   "spark_chains": 12,
+   "spark_msgs": [],
+   "tube_pts": 5838,
+   "bbox": [
+    -0.056,
+    -0.05,
+    0.075,
+    0.117,
+    0.184,
+    0.392
+   ]
+  }
+ },
+ "saved": "C:/Users/BH20250611/Desktop/Houdini_flash.hip",
+ "ok": true
+}

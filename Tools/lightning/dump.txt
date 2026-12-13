@@ -1,0 +1,55 @@
+ENGINE 5.8.0-55116800+++UE5+Release-5.8
+MESH /Game/Weapons/Rifle/Meshes/SKM_Rifle SkeletalMesh origin (-0.2532, 11.9353, 3.3809) extent (2.9436, 38.8988, 14.2149) sphere_r 41.5192
+   sockets ERR Skeleton: Property 'Sockets' for attribute 'sockets' on 'Skeleton' is protected and cannot be read
+MESH /Game/Weapons/Rifle/Meshes/SK_Rifle ERR 'Skeleton' object has no attribute 'get_bounds'
+MESH /Game/Weapons/Rifle/Meshes/SM_Rifle StaticMesh origin (-0.3618, 12.2052, 3.1577) extent (3.3076, 39.2769, 14.6661) sphere_r 44.5229
+   sockets ERR StaticMesh: Failed to find property 'skeleton' for attribute 'skeleton' on 'StaticMesh'
+BP /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle { BP_ShooterWeapon_Rifle_C } parent = ?
+      MuzzleSocketName = Muzzle
+      bFullAuto = True
+      RefireRate = 0.10000000149011612
+      MagazineSize = 40
+      bUseLaser = True
+      MuzzleFXScale = 1.0
+      MuzzleFXOffset = 25.0
+      LaserStartOffset = -15.0
+      ArcPlaneCount = 0
+      BoltAmplitude = 15.0
+      LaserRadius = 2.0
+      LaserRange = 8000.0
+      AimFOV = 70.0
+      HipFOV = 90.0
+      FirstPersonMesh -> /Game/Weapons/Rifle/Meshes/SKM_Rifle.SKM_Rifle
+      ThirdPersonMesh -> /Game/Weapons/Rifle/Meshes/SKM_Rifle.SKM_Rifle
+      dir(weapon/muzzle/fx): []
+BP /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol { BP_ShooterWeapon_Pistol_C } parent = ?
+      MuzzleSocketName = Muzzle
+      bFullAuto = False
+      RefireRate = 0.25
+      MagazineSize = 10
+      bUseLaser = True
+      MuzzleFXScale = 1.0
+      MuzzleFXOffset = 25.0
+      LaserStartOffset = -20.0
+      ArcPlaneCount = 0
+      BoltAmplitude = 15.0
+      LaserRadius = 2.0
+      LaserRange = 8000.0
+      AimFOV = 70.0
+      HipFOV = 90.0
+      FirstPersonMesh -> /Game/Weapons/Pistol/Meshes/SKM_Pistol.SKM_Pistol
+      ThirdPersonMesh -> /Game/Weapons/Pistol/Meshes/SKM_Pistol.SKM_Pistol
+      dir(weapon/muzzle/fx): []
+BP /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter { BP_FirstPersonRifleCharacter_C } parent = ?
+      FirstPersonMesh -> /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple
+      ThirdPersonMesh ERR ShooterCharacter: Failed to find property 'ThirdPersonMesh' for attribute 'ThirdPersonMesh' on 'BP_FirstPersonRifleCharacter_C'
+      dir(weapon/muzzle/fx): ['do_switch_weapon']
+BP /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter { BP_ShooterCharacter_C } parent = ?
+      FirstPersonMesh -> /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple
+      ThirdPersonMesh ERR ShooterCharacter: Failed to find property 'ThirdPersonMesh' for attribute 'ThirdPersonMesh' on 'BP_ShooterCharacter_C'
+      dir(weapon/muzzle/fx): ['do_switch_weapon']
+FATAL Traceback (most recent call last):
+  File "E:/UE_ArtEffect_Burn/Tools/lightning/ue_dump.py", line 88, in <module>
+    log("CLASSES", [c.get_name() for c in (unreal.load_asset("/Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle").generated_class().get_super_class().get_super_class(),) ])
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'BlueprintGeneratedClass' object has no attribute 'get_super_class'

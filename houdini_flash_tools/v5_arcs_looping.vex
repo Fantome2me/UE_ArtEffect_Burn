@@ -1,0 +1,352 @@
+﻿
+// ============================================================== knobs
+int   NB        = chi("bolt_count");
+int   NSEG      = max(chi("segments_per_bolt"), 4);
+int   L1N       = max(chi("branches_l1"), 0);
+int   L2N       = max(chi("branches_l2"), 0);
+int   NSP       = max(chi("spine_samples"), 4);
+int   NCOR      = max(chi("corona_count"), 0);
+float loopLen   = max(chf("loop_length"), 2.0);
+float seedv     = chf("seed");
+float spanF     = clamp(chf("span"), 0.05, 0.95);
+float standMin  = chf("standoff");
+float liftMax   = chf("lift");
+float wRoot     = chf("root_radius");
+float wanderAmp = chf("wander");
+float noiseAmp  = chf("noise_amp");
+float flickAmt  = clamp(chf("flicker"), 0.0, 1.0);
+float coronaLen = chf("corona_length");
+
+float t = (@Frame - 1.0) / loopLen;
+t = t - floor(t);
+
+int gnpts = npoints(0);
+if (gnpts == 0) return;
+
+// ============================================================== helpers
+float crackle(float tt; float ph) {
+    float s = 0.0;
+    s += 0.50 * sin(6.2831853 * ( 1.0 * tt + ph * 1.000));
+    s += 0.30 * sin(6.2831853 * ( 2.0 * tt + ph * 1.713 + 0.31));
+    s += 0.20 * sin(6.2831853 * ( 3.0 * tt + ph * 2.331 + 0.71));
+    s += 0.14 * sin(6.2831853 * ( 5.0 * tt + ph * 3.113 + 1.13));
+    s += 0.10 * sin(6.2831853 * ( 7.0 * tt + ph * 4.071 + 1.79));
+    s += 0.08 * sin(6.2831853 * (11.0 * tt + ph * 5.131 + 2.31));
+    s += 0.07 * sin(6.2831853 * (17.0 * tt + ph * 6.191 + 2.87));
+    s += 0.06 * sin(6.2831853 * (23.0 * tt + ph * 7.271 + 3.41));
+    s += 0.05 * sin(6.2831853 * (31.0 * tt + ph * 8.313 + 4.11));
+    return s / 1.55;
+}
+
+vector slab(int npts; float zc; float halfw) {
+    int cnt = 0;
+    vector acc = 0.0;
+    for (int i = 0; i < npts; i++) {
+        vector p = point(0, "P", i);
+        if (abs(p.z - zc) <= halfw) { acc += p; cnt++; }
+    }
+    vector cen = cnt > 0 ? acc / float(cnt) : set(0.0, 0.0, 0.0);
+    float rs = 0.0;
+    for (int i = 0; i < npts; i++) {
+        vector p = point(0, "P", i);
+        if (abs(p.z - zc) <= halfw) {
+            rs += length(set(p.x - cen.x, p.y - cen.y, 0.0));
+        }
+    }
+    float mr = cnt > 0 ? rs / float(cnt) : 0.0;
+    return set(cen.x, cen.y, mr);
+}
+
+float sdf_at(vector P) {
+    return volumesample(1, "surface", P);
+}
+
+vector push_out(vector P; vector dir; float need) {
+    for (int i = 0; i < 32; i++) {
+        float d = sdf_at(P);
+        if (d >= need) break;
+        vector g = volumegradient(1, "surface", P);
+        float gl = length(g);
+        vector stepv = gl > 1.0e-6 ? g / gl : dir;
+        P += stepv * max(need - d, 0.0015);
+    }
+    return P;
+}
+
+// ============================================================== barrel axis
+vector bmin = getbbox_min(0);
+vector bmax = getbbox_max(0);
+float Lz = bmax.z - bmin.z;
+if (Lz <= 1.0e-6) return;
+
+vector sA = slab(gnpts, bmin.z + Lz * 0.04, Lz * 0.05);
+vector sB = slab(gnpts, bmax.z - Lz * 0.04, Lz * 0.05);
+
+float zMuzzle;
+float inward;
+if (sA.z <= sB.z) { zMuzzle = bmin.z; inward =  1.0; }
+else              { zMuzzle = bmax.z; inward = -1.0; }
+float zHalf = zMuzzle + inward * Lz * spanF;
+
+vector spineC[];
+float  spineR[];
+for (int k = 0; k < NSP; k++) {
+    float us = float(k) / float(NSP - 1);
+    float zs = lerp(zMuzzle, zHalf, us);
+    vector st = slab(gnpts, zs, Lz * 0.028);
+    vector cpt = set(st.x, st.y, zs);
+    float rad = st.z;
+    if (rad <= 1.0e-5 && k > 0) {
+        vector pc = spineC[k - 1];
+        cpt = set(pc.x, pc.y, zs);
+        rad = spineR[k - 1];
+    }
+    push(spineC, cpt);
+    push(spineR, max(rad, 0.004));
+}
+
+vector tip = set(spineC[0].x, spineC[0].y, zMuzzle);
+vector fwdDir = set(0.0, 0.0, -inward);          // out of the muzzle
+float tipR = spineR[0];
+
+// ============================================================== phase A
+vector ptsAll[];  float wAll[];  vector cdAll[];
+int cStart[];     int cLen[];
+
+// ---------------- muzzle corona: short bolts leaving the tip in all directions
+for (int c = 0; c < NCOR; c++) {
+    float h1 = rand(c * 1.71 + seedv * 0.911);
+    float h2 = rand(c * 2.93 + seedv * 1.713 + 3.1);
+    float h3 = rand(c * 4.31 + seedv * 2.317 + 7.3);
+    float h4 = rand(c * 6.17 + seedv * 3.119 + 11.7);
+
+    float ang = 6.2831853 * frac(float(c) * 0.6180339887 + h1 * 0.18);
+    vector radial = set(cos(ang), sin(ang), 0.0);
+    float fw = 0.50 + 1.05 * h2;
+    vector dir = radial * (0.7 + 0.8 * h3) + fwdDir * fw;
+    float dl = length(dir);
+    dir = dl > 1.0e-6 ? dir / dl : fwdDir;
+
+    float alive = 1.0 - flickAmt * (0.5 + 0.5 * sin(6.2831853 * ((2.0 + floor(h4 * 7.0)) * t + h1 * 13.0)));
+    if (alive < 0.12) alive = 0.12;
+
+    int steps = 4 + int(h2 * 4.0);
+    float len = coronaLen * (0.50 + 1.2 * h3) * (0.45 + 0.55 * alive);
+    int st = len(ptsAll);
+    for (int k = 0; k < steps; k++) {
+        float q = float(k) / float(steps - 1);
+        float nz = crackle(t, 3.0 + h1 * 11.0 + q * 9.0 + float(c) * 1.31);
+        // start the corona outside the muzzle device: walk out of the SDF first
+        vector q0 = tip + dir * 0.004 + fwdDir * 0.006;
+        vector startP = push_out(q0, dir, 0.0025);
+        vector P = startP + dir * (len * q)
+                 + radial * (len * 0.20 * nz * q)
+                 + fwdDir * (len * 0.12 * nz * q)
+                 + set(0.0, 0.0, len * 0.10 * nz * q);
+        float w = wRoot * 0.85 * (1.0 - 0.50 * q) * (0.75 + 0.25 * alive);
+        P = push_out(P, dir, w + standMin * 1.5);
+        push(ptsAll, P);
+        push(wAll, w);
+        push(cdAll, lerp(set(1.0, 1.0, 1.0), set(0.30, 0.68, 1.0), smooth(0.05, 0.9, q)));
+    }
+    push(cStart, st);
+    push(cLen, steps);
+}
+
+// ---------------- main bolts: orbit the barrel, touch down 2-4 times
+for (int b = 0; b < NB; b++) {
+    float h1 = rand(b * 1.37 + seedv * 0.7311);
+    float h2 = rand(b * 2.71 + seedv * 1.9133 + 3.7);
+    float h3 = rand(b * 3.91 + seedv * 2.7179 + 7.1);
+    float h4 = rand(b * 5.13 + seedv * 3.1199 + 11.3);
+    float h5 = rand(b * 7.17 + seedv * 4.3311 + 13.7);
+    float h6 = rand(b * 11.31 + seedv * 5.5111 + 17.9);
+
+    float driftK = 1.0 + floor(h1 * 3.0);
+    float rootAng = 6.2831853 * frac(float(b) * 0.6180339887 + h2 * 0.11)
+                  + wanderAmp * 0.55 * sin(6.2831853 * (driftK * t + h3 * 7.0));
+    float uRoot = 0.0 + 0.05 * h4;
+    float uReach = 0.70 + 0.30 * sin(6.2831853 * ((1.0 + floor(h5 * 3.0)) * t + h6 * 5.0));
+    float wind = (0.35 + 1.65 * h6) * (h4 > 0.5 ? 1.0 : -1.0);
+
+    float contactCyc = 2.0 + floor(h3 * 3.0);     // 2..4 touch-downs
+    float contactPh = h5;
+    float aliveK = 2.0 + floor(h2 * 5.0);
+    float alive = 1.0 - flickAmt * (0.5 + 0.5 * sin(6.2831853 * (aliveK * t + h1 * 11.0)));
+
+    float w0 = wRoot * (0.55 + 0.95 * h2);
+    vector hue = lerp(set(0.22, 0.58, 1.0), set(0.52, 0.30, 1.0), h5);
+    float wflick = 0.65 + 0.35 * alive;
+
+    int startIdx = len(ptsAll);
+    float trunkU[]; float trunkAng[];
+    for (int i = 0; i < NSEG; i++) {
+        float p = float(i) / float(NSEG - 1);
+        float uu = clamp(lerp(uRoot, uReach, p), 0.0, 1.0);
+
+        float fs = uu * float(NSP - 1);
+        int i0 = min(int(floor(fs)), NSP - 2);
+        float fr = fs - float(i0);
+        vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);
+        float rr = lerp(spineR[i0], spineR[i0 + 1], fr);
+
+        float nzv = crackle(t, 1.0 + p * 6.0 + h1 * 9.0);
+        float ang = rootAng + 6.2831853 * wind * uu + noiseAmp * nzv;
+        vector dir = set(cos(ang), sin(ang), 0.0);
+
+        float w = w0 * (1.0 - 0.40 * p) * wflick;
+
+        // contact rhythm: sharp dips where the bolt lands back on the gun
+        float cw = 0.5 + 0.5 * sin(6.2831853 * (contactCyc * p + contactPh));
+        float contact = pow(cw, 4.0);
+        float arch = (1.0 - contact) * (0.30 + 0.70 * (0.5 + 0.5 * nzv)) * (0.25 + 0.75 * sin(3.14159265 * p));
+        float muzzleLift = 0.014 * (1.0 - smooth(0.0, 0.14, p));
+        float rad = rr + w + standMin + liftMax * arch + muzzleLift;
+
+        vector P = cen + dir * rad;
+        P.z += rr * 0.35 * nzv;
+        P = push_out(P, dir, w + standMin);
+
+        push(ptsAll, P);
+        push(wAll, w);
+        push(cdAll, lerp(set(1.0, 1.0, 1.0), hue, smooth(0.03, 0.85, p)));
+        push(trunkU, uu);
+        push(trunkAng, ang);
+    }
+    push(cStart, startIdx);
+    push(cLen, NSEG);
+
+    // ---------------- level 1 forks
+    for (int bi = 0; bi < L1N; bi++) {
+        float hb1 = rand(b * 13.7 + bi * 3.11 + seedv * 2.717);
+        float hb2 = rand(b * 17.3 + bi * 5.77 + seedv * 3.131 + 2.1);
+        if (hb1 > 0.85) continue;
+
+        int iA = 1 + int(floor(hb2 * float(NSEG - 2)));
+        vector A = ptsAll[startIdx + iA];
+        float uuA = trunkU[iA];
+        float angA = trunkAng[iA] + (1.2 + 2.6 * hb1) * (hb2 > 0.5 ? 1.0 : -1.0);
+        int bsteps = 5 + int(hb1 * 5.0);
+
+        int sIdx = len(ptsAll);
+        for (int k = 0; k < bsteps; k++) {
+            float q = float(k) / float(bsteps - 1);
+            float nzb = crackle(t, 4.0 + hb2 * 8.0 + q * 7.0 + float(bi) * 2.3);
+
+            float angK = angA + 1.7 * nzb * (0.3 + q);
+            float uuK = clamp(uuA - (0.03 + 0.09 * hb1) * q + 0.02 * nzb, 0.0, 1.0);
+
+            float fs = uuK * float(NSP - 1);
+            int i0 = min(int(floor(fs)), NSP - 2);
+            float fr = fs - float(i0);
+            vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);
+            float rr = lerp(spineR[i0], spineR[i0 + 1], fr);
+
+            vector dirB = set(cos(angK), sin(angK), 0.0);
+            float w = w0 * 0.62 * (1.0 - 0.62 * q) * wflick;
+            float lift = liftMax * (0.55 + 0.9 * q) * (0.35 + 0.65 * (0.5 + 0.5 * nzb));
+            vector P = cen + dirB * (rr + w + standMin + lift);
+            P.z += rr * 0.45 * nzb;
+
+            if (k == 0) P = lerp(A, P, 0.5);
+            P = push_out(P, dirB, w + standMin);
+
+            push(ptsAll, P);
+            push(wAll, w);
+            push(cdAll, lerp(set(0.92, 0.96, 1.0), hue, smooth(0.15, 1.0, q)));
+        }
+        push(cStart, sIdx);
+        push(cLen, bsteps);
+
+        // ---------------- level 2 forks
+        for (int li = 0; li < L2N; li++) {
+            float hc = rand(b * 23.1 + bi * 7.7 + li * 3.37 + seedv * 4.113);
+            if (hc > 0.70) continue;
+            int jA = sIdx + max(1, int(floor(hc * float(bsteps - 1))));
+            if (jA >= len(ptsAll)) jA = len(ptsAll) - 1;
+            vector B = ptsAll[jA];
+            float angB = angA + (2.0 + 2.8 * hc) * (hc > 0.35 ? 1.0 : -1.0);
+            int csteps = 3 + int(hc * 3.0);
+            int tIdx = len(ptsAll);
+            for (int k = 0; k < csteps; k++) {
+                float q = float(k) / float(csteps - 1);
+                float nzc = crackle(t, 8.0 + hc * 9.0 + q * 6.0);
+                float angK = angB + 2.0 * nzc * q;
+                float uuK = clamp(uuA - 0.09 * q + 0.02 * nzc, 0.0, 1.0);
+
+                float fs = uuK * float(NSP - 1);
+                int i0 = min(int(floor(fs)), NSP - 2);
+                float fr = fs - float(i0);
+                vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);
+                float rr = lerp(spineR[i0], spineR[i0 + 1], fr);
+
+                vector dirC = set(cos(angK), sin(angK), 0.0);
+                float w = w0 * 0.36 * (1.0 - 0.6 * q) * wflick;
+                float lift = liftMax * (0.9 + 1.1 * q);
+                vector P = cen + dirC * (rr + w + standMin + lift);
+                P.z += rr * 0.5 * nzc;
+
+                if (k == 0) P = lerp(B, P, 0.45);
+                P = push_out(P, dirC, w + standMin);
+
+                push(ptsAll, P);
+                push(wAll, w);
+                push(cdAll, lerp(set(0.85, 0.92, 1.0), hue, smooth(0.1, 1.0, q)));
+            }
+            push(cStart, tIdx);
+            push(cLen, csteps);
+        }
+    }
+}
+
+// final safety sweep: brute-force any vertex still inside the gun
+for (int i = 0; i < len(ptsAll); i++) {
+    int guard = 0;
+    while (sdf_at(ptsAll[i]) < 0.0015 && guard < 16) {
+        vector g = volumegradient(1, "surface", ptsAll[i]);
+        float gl = length(g);
+        vector stepv = gl > 1.0e-6 ? g / gl : set(0.0, 0.0, 1.0);
+        ptsAll[i] += stepv * 0.004;
+        guard++;
+    }
+}
+// self check
+float mnD = 1.0e9;
+int nbad = 0;
+for (int i = 0; i < len(ptsAll); i++) {
+    float d = sdf_at(ptsAll[i]);
+    mnD = min(mnD, d);
+    if (d < 0.0) nbad++;
+}
+f@build_min_sdf = mnD;
+i@build_bad = nbad;
+i@build_total = len(ptsAll);
+
+// ============================================================== phase B: emit
+int gun_prims = nprimitives(0);
+int gun_points = npoints(0);
+for (int i = gun_prims - 1; i >= 0; i--) removeprim(0, i, 0);
+for (int i = gun_points - 1; i >= 0; i--) removepoint(0, i);
+
+for (int c = 0; c < len(cStart); c++) {
+    int st = cStart[c];
+    int n = cLen[c];
+    if (n < 2) continue;
+    int prim = -1;
+    vector lastGood = set(0.0, 0.0, 0.0);
+    for (int i = 0; i < n; i++) {
+        vector P = ptsAll[st + i];
+        // hard guarantee: never emit a vertex inside the gun
+        if (sdf_at(P) < 0.0005) {
+            if (prim < 0) continue;
+            P = lastGood;
+        }
+        if (prim < 0) prim = addprim(0, "polyline");
+        int pt = addpoint(0, P);
+        setpointattrib(0, "width", pt, wAll[st + i]);
+        setpointattrib(0, "Cd", pt, cdAll[st + i]);
+        addvertex(0, prim, pt);
+        lastGood = P;
+    }
+}
+

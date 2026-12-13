@@ -1,0 +1,57 @@
+﻿
+int sides = max(chi("sides"), 3);
+int npr = nprimitives(0);
+int orig_pts = npoints(0);
+for (int p = npr - 1; p >= 0; p--) {
+    int pts[] = primpoints(0, p);
+    int n = len(pts);
+    if (n >= 2) {
+        int base = npoints(0);
+        vector prevN = set(0.0, 0.0, 0.0);
+        for (int i = 0; i < n; i++) {
+            vector P  = point(0, "P", pts[i]);
+            float  w  = point(0, "width", pts[i]);
+            vector Cd = point(0, "Cd", pts[i]);
+            if (w <= 0.0) w = 0.0003;
+            vector T;
+            if (i == 0)        T = point(0, "P", pts[1]) - P;
+            else if (i == n-1) T = P - point(0, "P", pts[n-2]);
+            else               T = point(0, "P", pts[i+1]) - point(0, "P", pts[i-1]);
+            float tl = length(T);
+            T = tl > 1.0e-8 ? T / tl : set(0.0, 0.0, 1.0);
+            vector N;
+            if (i == 0) {
+                vector ref = abs(T.y) > 0.9 ? set(1.0, 0.0, 0.0) : set(0.0, 1.0, 0.0);
+                N = ref - T * dot(ref, T);
+            } else {
+                N = prevN - T * dot(prevN, T);
+            }
+            float nl = length(N);
+            N = nl > 1.0e-8 ? N / nl : set(0.0, 1.0, 0.0);
+            vector B = cross(T, N);
+            prevN = N;
+            int cur_first = base + i * sides;
+            for (int k = 0; k < sides; k++) {
+                float aa = 6.2831853 * (float(k) + 0.5) / float(sides);
+                vector off = (cos(aa) * N + sin(aa) * B) * w;
+                int rp = addpoint(0, P + off);
+                setpointattrib(0, "Cd", rp, Cd);
+                if (w > 1.0e-7) setpointattrib(0, "N", rp, off / w);
+            }
+            if (i > 0) {
+                int prev_first = base + (i - 1) * sides;
+                for (int k = 0; k < sides; k++) {
+                    int k2 = (k + 1) % sides;
+                    int quad = addprim(0, "poly");
+                    addvertex(0, quad, prev_first + k);
+                    addvertex(0, quad, cur_first + k);
+                    addvertex(0, quad, cur_first + k2);
+                    addvertex(0, quad, prev_first + k2);
+                }
+            }
+        }
+    }
+    removeprim(0, p, 0);
+}
+for (int i = orig_pts - 1; i >= 0; i--) removepoint(0, i);
+

@@ -1,0 +1,36 @@
+﻿
+// point wrangle over the particle trails: 0 = trails, 1 = rifle, 2 = rifle SDF
+float maxage = 0.62000;
+float age = @age;
+float t   = clamp(age / maxage, 0.0, 1.0);   // 0 = just born, 1 = dying
+
+// global grow / retract envelope so frame 1 and frame 160 both read as quiet
+float fi = clamp((@Frame - 1.0) / 20.0, 0.0, 1.0);
+float fo = clamp((152.0 - @Frame) / 18.0, 0.0, 1.0);
+float fade = (fi * fi * (3.0 - 2.0 * fi)) * (fo * fo * (3.0 - 2.0 * fo));
+
+// per-arc flicker so no two strands are identical
+float fl = 0.65 + 0.35 * rand(@ptnum * 0.731 + @Frame * 0.317);
+// hold the width along the whole strand and only taper the two tips, otherwise
+// every young (thick) particle piles up into one blown out blob near the root
+float grow = smooth(0.0, 0.06, t) * smooth(0.0, 0.10, 1.0 - t);
+float w = chf("root_radius") * (0.30 + 0.70 * grow) * fl * fade;
+w = max(w, 0.00002);
+f@width = w;
+
+// keep the strand clear of the gun: push it out along the SDF gradient
+float need = w + chf("standoff");
+float d = volumesample(2, "surface", @P);
+int guard = 0;
+while (d < need && guard < 28) {
+    vector g = volumegradient(2, "surface", @P);
+    float gl = length(g);
+    vector dir = gl > 1.0e-6 ? g / gl : set(0.0, 0.0, 1.0);
+    @P += dir * max(need - d, 0.0012);
+    d = volumesample(2, "surface", @P);
+    guard++;
+}
+
+// deep blue at the tail, white hot at the freshly struck head
+v@Cd = lerp(set(0.18, 0.48, 1.0), set(0.82, 0.92, 1.0), pow(t, 2.0));
+

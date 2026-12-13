@@ -1,0 +1,48 @@
+=== /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase
+   spawn_muzzle_fx        True
+   muzzle_fx_system       /Game/Effect/Laser/Spark/Nia_MuzzleSpark.Nia_MuzzleSpark
+   muzzle_fx_scale        1.0
+   use_laser              True
+   use_muzzle_lightning   True
+   laser_beam             <'StaticMeshComponent' object has no attribute 'get>
+   laser_beam_cross       <'StaticMeshComponent' object has no attribute 'get>
+   laser_bolt_mesh        <'ProceduralMeshComponent' object has no attribute >
+   laser_bolt_trail       <'ProceduralMeshComponent' object has no attribute >
+   beam_light_end         <'PointLightComponent' object has no attribute 'get>
+   beam_volume_post_process <'PostProcessComponent' object has no attribute 'ge>
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle
+   spawn_muzzle_fx        True
+   muzzle_fx_system       /Game/Effect/Laser/Spark/Nia_MuzzleSpark.Nia_MuzzleSpark
+   muzzle_fx_scale        1.0
+   use_laser              True
+   use_muzzle_lightning   True
+   laser_beam             <'StaticMeshComponent' object has no attribute 'get>
+   laser_beam_cross       <'StaticMeshComponent' object has no attribute 'get>
+   laser_bolt_mesh        <'ProceduralMeshComponent' object has no attribute >
+   laser_bolt_trail       <'ProceduralMeshComponent' object has no attribute >
+   beam_light_end         <'PointLightComponent' object has no attribute 'get>
+   beam_volume_post_process <'PostProcessComponent' object has no attribute 'ge>
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol
+   spawn_muzzle_fx        True
+   muzzle_fx_system       /Game/Effect/Laser/Spark/Nia_MuzzleSpark.Nia_MuzzleSpark
+   muzzle_fx_scale        1.0
+   use_laser              True
+   use_muzzle_lightning   True
+   laser_beam             <'StaticMeshComponent' object has no attribute 'get>
+   laser_beam_cross       <'StaticMeshComponent' object has no attribute 'get>
+   laser_bolt_mesh        <'ProceduralMeshComponent' object has no attribute >
+   laser_bolt_trail       <'ProceduralMeshComponent' object has no attribute >
+   beam_light_end         <'PointLightComponent' object has no attribute 'get>
+   beam_volume_post_process <'PostProcessComponent' object has no attribute 'ge>
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher
+   spawn_muzzle_fx        True
+   muzzle_fx_system       /Game/Effect/Laser/Spark/Nia_MuzzleSpark.Nia_MuzzleSpark
+   muzzle_fx_scale        1.0
+   use_laser              True
+   use_muzzle_lightning   True
+   laser_beam             <'StaticMeshComponent' object has no attribute 'get>
+   laser_beam_cross       <'StaticMeshComponent' object has no attribute 'get>
+   laser_bolt_mesh        <'ProceduralMeshComponent' object has no attribute >
+   laser_bolt_trail       <'ProceduralMeshComponent' object has no attribute >
+   beam_light_end         <'PointLightComponent' object has no attribute 'get>
+   beam_volume_post_process <'PostProcessComponent' object has no attribute 'ge>

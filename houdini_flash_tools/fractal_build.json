@@ -1,0 +1,124 @@
+{
+ "errors": [],
+ "baked_assets": {
+  "rifle_points": true,
+  "sdf_prims": true
+ },
+ "material": "/mat/ElectricArc",
+ "frames": {
+  "1": {
+   "curve_pts": 0,
+   "chains": 1,
+   "msgs": [],
+   "tube_pts": 0,
+   "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "20": {
+   "curve_pts": 2076,
+   "chains": 125,
+   "msgs": [],
+   "tube_pts": 12456,
+   "bbox": [
+    -0.228,
+    -0.208,
+    0.06,
+    0.17,
+    0.311,
+    0.454
+   ]
+  },
+  "50": {
+   "curve_pts": 4542,
+   "chains": 255,
+   "msgs": [],
+   "tube_pts": 27252,
+   "bbox": [
+    -0.228,
+    -0.208,
+    0.025,
+    0.178,
+    0.328,
+    0.493
+   ]
+  },
+  "80": {
+   "curve_pts": 4410,
+   "chains": 251,
+   "msgs": [],
+   "tube_pts": 26460,
+   "bbox": [
+    -0.232,
+    -0.199,
+    0.026,
+    0.166,
+    0.304,
+    0.454
+   ]
+  },
+  "110": {
+   "curve_pts": 4200,
+   "chains": 229,
+   "msgs": [],
+   "tube_pts": 25200,
+   "bbox": [
+    -0.23,
+    -0.217,
+    0.053,
+    0.246,
+    0.304,
+    0.422
+   ]
+  },
+  "145": {
+   "curve_pts": 1302,
+   "chains": 39,
+   "msgs": [],
+   "tube_pts": 7812,
+   "bbox": [
+    -0.201,
+    -0.081,
+    0.063,
+    0.18,
+    0.301,
+    0.422
+   ]
+  },
+  "159": {
+   "curve_pts": 0,
+   "chains": 1,
+   "msgs": [],
+   "tube_pts": 0,
+   "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "160": {
+   "curve_pts": 0,
+   "chains": 1,
+   "msgs": [],
+   "tube_pts": 0,
+   "bbox": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "saved": "C:/Users/BH20250611/Desktop/Houdini_flash.hip",
+ "ok": true
+}

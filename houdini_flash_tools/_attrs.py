@@ -1,0 +1,10 @@
+﻿import hou
+hou.hipFile.load(r"C:/Users/BH20250611/Desktop/Houdini_flash.hip", suppress_save_prompt=True, ignore_load_warnings=True)
+g = hou.node("/obj/UE_Lightning/OUT_Lightning")
+hou.setFrame(80)
+geo = g.geometry()
+pd = geo.pointAttribs()
+print("POINT ATTRS", [(a.name(), a.dataType().name(), a.size()) for a in pd])
+pr = geo.primAttribs()
+print("PRIM ATTRS", [(a.name(), a.dataType().name(), a.size()) for a in pr])
+print("npoints", geo.intrinsicValue("pointcount"), "nprims", geo.intrinsicValue("primitivecount"))

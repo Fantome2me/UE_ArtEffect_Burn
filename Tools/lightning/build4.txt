@@ -1,0 +1,35 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UE_ArtEffect_BurnEditor Win64 Development -Project=E:\UE_ArtEffect_Burn\UE_ArtEffect_Burn.uproject -WaitMutex -FromMsBuild
+Log file: C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (14 physical cores, 20 logical cores)
+  Executing up to 14 processes, one per physical core
+UbaServer - Listening on 0.0.0.0:1345
+UHT compiled-in object format Default
+Building UE_ArtEffect_BurnEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\ue\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35216 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from UE_ArtEffect_Burn unity file: ArtEffectCrosshairHUD.cpp, UE_ArtEffect_Burn.cpp, UE_ArtEffect_BurnCameraManager.cpp, UE_ArtEffect_BurnCharacter.cpp, UE_ArtEffect_BurnGameMode.cpp, UE_ArtEffect_BurnPlayerController.cpp, HorrorCharacter.cpp, HorrorGameMode.cpp, HorrorPlayerController.cpp, HorrorUI.cpp, LeanCameraModifier.cpp, ShooterCharacter.cpp, ShooterGameMode.cpp, ShooterPlayerController.cpp, EnvQueryContext_Target.cpp, ShooterAIController.cpp, ShooterNPC.cpp, ShooterNPCSpawner.cpp, ShooterStateTreeUtility.cpp, ShooterBulletCounterUI.cpp, ShooterUI.cpp, LightningArcComponent.cpp, ShooterHUD.cpp, ShooterPickup.cpp, ShooterProjectile.cpp, ShooterWeapon.cpp, ShooterWeaponHolder.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 31.84 GB physical, 29.53 GB/63.68 GB committed
+  UBA Storage capacity 40 GB
+[1/9] Compile [x64] LightningArcComponent.cpp
+[2/9] Compile [x64] ShooterPickup.cpp
+[3/9] Compile [x64] ShooterNPC.cpp
+[4/9] Compile [x64] ShooterCharacter.cpp
+[5/9] Compile [x64] Module.UE_ArtEffect_Burn.cpp
+[6/9] Compile [x64] ShooterWeapon.cpp
+[7/9] Link [x64] UnrealEditor-UE_ArtEffect_Burn.lib
+  正在创建库 E:/UE_ArtEffect_Burn/Intermediate/Build/Win64/x64/UnrealEditor/Development/UE_ArtEffect_Burn/UnrealEditor-UE_ArtEffect_Burn.lib 和对象 E:/UE_ArtEffect_Burn/Intermediate/Build/Win64/x64/UnrealEditor/Development/UE_ArtEffect_Burn/UnrealEditor-UE_ArtEffect_Burn.exp
+[8/9] Link [x64] UnrealEditor-UE_ArtEffect_Burn.dll
+[9/9] WriteMetadata UE_ArtEffect_BurnEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 6.12 seconds
+Output binary: D:\ue\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 8.05 seconds
+Trace written to file C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Trace.uba with size 7.1kb

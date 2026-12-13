@@ -1,0 +1,166 @@
+{
+ "objects": [
+  "UE_AR_Rifle",
+  "cam_arcs",
+  "cam_muzzle",
+  "UE_ElectricArcs",
+  "UE_ArcPOP"
+ ],
+ "nets": {
+  "UE_ElectricArcs": [
+   {
+    "name": "rifle_reference",
+    "type": "object_merge",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "gun_sdf",
+    "type": "vdbfrompolygons",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "arcs_looping",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "0",
+    "snippet": "\n// ============================================================== knobs\nint   NB        = chi(\"bolt_count\");\nint   NSEG      = max(chi(\"segments_per_bolt\"), 4);\nint   L1N       = max(chi(\"branches_l1\"), 0);\nint   L2N       = max(chi(\"branches_l2\"), 0);\nint   NSP       = max(chi(\"spine_samples\"), 4);\nint   NCOR      = max(chi(\"corona_count\"), 0);\nfloat loopLen   = max(chf(\"loop_length\"), 2.0);\nfloat seedv     = chf(\"seed\");\nfloat spanF     = clamp(chf(\"span\"), 0.05, 0.95);\nfloat standMin  = chf(\"standoff\");\nfloat liftMax   = chf(\"lift\");\nfloat wRoot     = chf(\"root_radius\");\nfloat wanderAmp = chf(\"wander\");\nfloat noiseAmp  = chf(\"noise_amp\");\nfloat flickAmt  = clamp(chf(\"flicker\"), 0.0, 1.0);\nfloat coronaLen = chf(\"corona_length\");\n\nfloat t = (@Frame - 1.0) / loopLen;\nt = t - floor(t);\n\nint gnpts = npoints(0);\nif (gnpts == 0) return;\n\n// ============================================================== helpers\nfloat crackle(float tt; float ph) {\n    float s = 0.0;\n    s += 0.50 * sin(6.2831853 * ( 1.0 * tt + ph * 1.000));\n    s += 0.30 * sin(6.2831853 * ( 2.0 * tt + ph * 1.713 + 0.31));\n    s += 0.20 * sin(6.2831853 * ( 3.0 * tt + ph * 2.331 + 0.71));\n    s += 0.14 * sin(6.2831853 * ( 5.0 * tt + ph * 3.113 + 1.13));\n    s += 0.10 * sin(6.2831853 * ( 7.0 * tt + ph * 4.071 + 1.79));\n    s += 0.08 * sin(6.2831853 * (11.0 * tt + ph * 5.131 + 2.31));\n    s += 0.07 * sin(6.2831853 * (17.0 * tt + ph * 6.191 + 2.87));\n    s += 0.06 * sin(6.2831853 * (23.0 * tt + ph * 7.271 + 3.41));\n    s += 0.05 * sin(6.2831853 * (31.0 * tt + ph * 8.313 + 4.11));\n    return s / 1.55;\n}\n\nvector slab(int npts; float zc; float halfw) {\n    int cnt = 0;\n    vector acc = 0.0;\n    for (int i = 0; i < npts; i++) {\n        vector p = point(0, \"P\", i);\n        if (abs(p.z - zc) <= halfw) { acc += p; cnt++; }\n    }\n    vector cen = cnt > 0 ? acc / float(cnt) : set(0.0, 0.0, 0.0);\n    float rs = 0.0;\n    for (int i = 0; i < npts; i++) {\n        vector p = point(0, \"P\", i);\n        if (abs(p.z - zc) <= halfw) {\n            rs += length(set(p.x - cen.x, p.y - cen.y, 0.0));\n        }\n    }\n    float mr = cnt > 0 ? rs / float(cnt) : 0.0;\n    return set(cen.x, cen.y, mr);\n}\n\nfloat sdf_at(vector P) {\n    return volumesample(1, \"surface\", P);\n}\n\nvector push_out(vector P; vector dir; float need) {\n    for (int i = 0; i < 32; i++) {\n        float d = sdf_at(P);\n        if (d >= need) break;\n        vector g = volumegradient(1, \"surface\", P);\n        float gl = length(g);\n        vector stepv = gl > 1.0e-6 ? g / gl : dir;\n        P += stepv * max(need - d, 0.0015);\n    }\n    return P;\n}\n\n// ============================================================== barrel axis\nvector bmin = getbbox_min(0);\nvector bmax = getbbox_max(0);\nfloat Lz = bmax.z - bmin.z;\nif (Lz <= 1.0e-6) return;\n\nvector sA = slab(gnpts, bmin.z + Lz * 0.04, Lz * 0.05);\nvector sB = slab(gnpts, bmax.z - Lz * 0.04, Lz * 0.05);\n\nfloat zMuzzle;\nfloat inward;\nif (sA.z <= sB.z) { zMuzzle = bmin.z; inward =  1.0; }\nelse              { zMuzzle = bmax.z; inward = -1.0; }\nfloat zHalf = zMuzzle + inward * Lz * spanF;\n\nvector spineC[];\nfloat  spineR[];\nfor (int k = 0; k < NSP; k++) {\n    float us = float(k) / float(NSP - 1);\n    float zs = lerp(zMuzzle, zHalf, us);\n    vector st = slab(gnpts, zs, Lz * 0.028);\n    vector cpt = set(st.x, st.y, zs);\n    float rad = st.z;\n    if (rad <= 1.0e-5 && k > 0) {\n        vector pc = spineC[k - 1];\n        cpt = set(pc.x, pc.y, zs);\n        rad = spineR[k - 1];\n    }\n    push(spineC, cpt);\n    push(spineR, max(rad, 0.004));\n}\n\nvector tip = set(spineC[0].x, spineC[0].y, zMuzzle);\nvector fwdDir = set(0.0, 0.0, -inward);          // out of the muzzle\nfloat tipR = spineR[0];\n\n// ============================================================== phase A\nvector ptsAll[];  float wAll[];  vector cdAll[];\nint cStart[];     int cLen[];\n\n// ---------------- muzzle corona: short bolts leaving the tip in all directions\nfor (int c = 0; c < NCOR; c++) {\n    float h1 = rand(c * 1.71 + seedv * 0.911);\n    float h2 = rand(c * 2.93 + seedv * 1.713 + 3.1);\n    float h3 = rand(c * 4.31 + seedv * 2.317 + 7.3);\n    float h4 = rand(c * 6.17 + seedv * 3.119 + 11.7);\n\n    float ang = 6.2831853 * frac(float(c) * 0.6180339887 + h1 * 0.18);\n    vector radial = set(cos(ang), sin(ang), 0.0);\n    float fw = 0.50 + 1.05 * h2;\n    vector dir = radial * (0.7 + 0.8 * h3) + fwdDir * fw;\n    float dl = length(dir);\n    dir = dl > 1.0e-6 ? dir / dl : fwdDir;\n\n    float alive = 1.0 - flickAmt * (0.5 + 0.5 * sin(6.2831853 * ((2.0 + floor(h4 * 7.0)) * t + h1 * 13.0)));\n    if (alive < 0.12) alive = 0.12;\n\n    int steps = 4 + int(h2 * 4.0);\n    float len = coronaLen * (0.50 + 1.2 * h3) * (0.45 + 0.55 * alive);\n    int st = len(ptsAll);\n    for (int k = 0; k < steps; k++) {\n        float q = float(k) / float(steps - 1);\n        float nz = crackle(t, 3.0 + h1 * 11.0 + q * 9.0 + float(c) * 1.31);\n        // start the corona outside the muzzle device: walk out of the SDF first\n        vector q0 = tip + dir * 0.004 + fwdDir * 0.006;\n        vector startP = push_out(q0, dir, 0.0025);\n        vector P = startP + dir * (len * q)\n                 + radial * (len * 0.20 * nz * q)\n                 + fwdDir * (len * 0.12 * nz * q)\n                 + set(0.0, 0.0, len * 0.10 * nz * q);\n        float w = wRoot * 0.85 * (1.0 - 0.50 * q) * (0.75 + 0.25 * alive);\n        P = push_out(P, dir, w + standMin * 1.5);\n        push(ptsAll, P);\n        push(wAll, w);\n        push(cdAll, lerp(set(1.0, 1.0, 1.0), set(0.30, 0.68, 1.0), smooth(0.05, 0.9, q)));\n    }\n    push(cStart, st);\n    push(cLen, steps);\n}\n\n// ---------------- main bolts: orbit the barrel, touch down 2-4 times\nfor (int b = 0; b < NB; b++) {\n    float h1 = rand(b * 1.37 + seedv * 0.7311);\n    float h2 = rand(b * 2.71 + seedv * 1.9133 + 3.7);\n    float h3 = rand(b * 3.91 + seedv * 2.7179 + 7.1);\n    float h4 = rand(b * 5.13 + seedv * 3.1199 + 11.3);\n    float h5 = rand(b * 7.17 + seedv * 4.3311 + 13.7);\n    float h6 = rand(b * 11.31 + seedv * 5.5111 + 17.9);\n\n    float driftK = 1.0 + floor(h1 * 3.0);\n    float rootAng = 6.2831853 * frac(float(b) * 0.6180339887 + h2 * 0.11)\n                  + wanderAmp * 0.55 * sin(6.2831853 * (driftK * t + h3 * 7.0));\n    float uRoot = 0.0 + 0.05 * h4;\n    float uReach = 0.70 + 0.30 * sin(6.2831853 * ((1.0 + floor(h5 * 3.0)) * t + h6 * 5.0));\n    float wind = (0.35 + 1.65 * h6) * (h4 > 0.5 ? 1.0 : -1.0);\n\n    float contactCyc = 2.0 + floor(h3 * 3.0);     // 2..4 touch-downs\n    float contactPh = h5;\n    float aliveK = 2.0 + floor(h2 * 5.0);\n    float alive = 1.0 - flickAmt * (0.5 + 0.5 * sin(6.2831853 * (aliveK * t + h1 * 11.0)));\n\n    float w0 = wRoot * (0.55 + 0.95 * h2);\n    vector hue = lerp(set(0.22, 0.58, 1.0), set(0.52, 0.30, 1.0), h5);\n    float wflick = 0.65 + 0.35 * alive;\n\n    int startIdx = len(ptsAll);\n    float trunkU[]; float trunkAng[];\n    for (int i = 0; i < NSEG; i++) {\n        float p = float(i) / float(NSEG - 1);\n        float uu = clamp(lerp(uRoot, uReach, p), 0.0, 1.0);\n\n        float fs = uu * float(NSP - 1);\n        int i0 = min(int(floor(fs)), NSP - 2);\n        float fr = fs - float(i0);\n        vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);\n        float rr = lerp(spineR[i0], spineR[i0 + 1], fr);\n\n        float nzv = crackle(t, 1.0 + p * 6.0 + h1 * 9.0);\n        float ang = rootAng + 6.2831853 * wind * uu + noiseAmp * nzv;\n        vector dir = set(cos(ang), sin(ang), 0.0);\n\n        float w = w0 * (1.0 - 0.40 * p) * wflick;\n\n        // contact rhythm: sharp dips where the bolt lands back on the gun\n        float cw = 0.5 + 0.5 * sin(6.2831853 * (contactCyc * p + contactPh));\n        float contact = pow(cw, 4.0);\n        float arch = (1.0 - contact) * (0.30 + 0.70 * (0.5 + 0.5 * nzv)) * (0.25 + 0.75 * sin(3.14159265 * p));\n        float muzzleLift = 0.014 * (1.0 - smooth(0.0, 0.14, p));\n        float rad = rr + w + standMin + liftMax * arch + muzzleLift;\n\n        vector P = cen + dir * rad;\n        P.z += rr * 0.35 * nzv;\n        P = push_out(P, dir, w + standMin);\n\n        push(ptsAll, P);\n        push(wAll, w);\n        push(cdAll, lerp(set(1.0, 1.0, 1.0), hue, smooth(0.03, 0.85, p)));\n        push(trunkU, uu);\n        push(trunkAng, ang);\n    }\n    push(cStart, startIdx);\n    push(cLen, NSEG);\n\n    // ---------------- level 1 forks\n    for (int bi = 0; bi < L1N; bi++) {\n        float hb1 = rand(b * 13.7 + bi * 3.11 + seedv * 2.717);\n        float hb2 = rand(b * 17.3 + bi * 5.77 + seedv * 3.131 + 2.1);\n        if (hb1 > 0.85) continue;\n\n        int iA = 1 + int(floor(hb2 * float(NSEG - 2)));\n        vector A = ptsAll[startIdx + iA];\n        float uuA = trunkU[iA];\n        float angA = trunkAng[iA] + (1.2 + 2.6 * hb1) * (hb2 > 0.5 ? 1.0 : -1.0);\n        int bsteps = 5 + int(hb1 * 5.0);\n\n        int sIdx = len(ptsAll);\n        for (int k = 0; k < bsteps; k++) {\n            float q = float(k) / float(bsteps - 1);\n            float nzb = crackle(t, 4.0 + hb2 * 8.0 + q * 7.0 + float(bi) * 2.3);\n\n            float angK = angA + 1.7 * nzb * (0.3 + q);\n            float uuK = clamp(uuA - (0.03 + 0.09 * hb1) * q + 0.02 * nzb, 0.0, 1.0);\n\n            float fs = uuK * float(NSP - 1);\n            int i0 = min(int(floor(fs)), NSP - 2);\n            float fr = fs - float(i0);\n            vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);\n            float rr = lerp(spineR[i0], spineR[i0 + 1], fr);\n\n            vector dirB = set(cos(angK), sin(angK), 0.0);\n            float w = w0 * 0.62 * (1.0 - 0.62 * q) * wflick;\n            float lift = liftMax * (0.55 + 0.9 * q) * (0.35 + 0.65 * (0.5 + 0.5 * nzb));\n            vector P = cen + dirB * (rr + w + standMin + lift);\n            P.z += rr * 0.45 * nzb;\n\n            if (k == 0) P = lerp(A, P, 0.5);\n            P = push_out(P, dirB, w + standMin);\n\n            push(ptsAll, P);\n            push(wAll, w);\n            push(cdAll, lerp(set(0.92, 0.96, 1.0), hue, smooth(0.15, 1.0, q)));\n        }\n        push(cStart, sIdx);\n        push(cLen, bsteps);\n\n        // ---------------- level 2 forks\n        for (int li = 0; li < L2N; li++) {\n            float hc = rand(b * 23.1 + bi * 7.7 + li * 3.37 + seedv * 4.113);\n            if (hc > 0.70) continue;\n            int jA = sIdx + max(1, int(floor(hc * float(bsteps - 1))));\n            if (jA >= len(ptsAll)) jA = len(ptsAll) - 1;\n            vector B = ptsAll[jA];\n            float angB = angA + (2.0 + 2.8 * hc) * (hc > 0.35 ? 1.0 : -1.0);\n            int csteps = 3 + int(hc * 3.0);\n            int tIdx = len(ptsAll);\n            for (int k = 0; k < csteps; k++) {\n                float q = float(k) / float(csteps - 1);\n                float nzc = crackle(t, 8.0 + hc * 9.0 + q * 6.0);\n                float angK = angB + 2.0 * nzc * q;\n                float uuK = clamp(uuA - 0.09 * q + 0.02 * nzc, 0.0, 1.0);\n\n                float fs = uuK * float(NSP - 1);\n                int i0 = min(int(floor(fs)), NSP - 2);\n                float fr = fs - float(i0);\n                vector cen = lerp(spineC[i0], spineC[i0 + 1], fr);\n                float rr = lerp(spineR[i0], spineR[i0 + 1], fr);\n\n                vector dirC = set(cos(angK), sin(angK), 0.0);\n                float w = w0 * 0.36 * (1.0 - 0.6 * q) * wflick;\n                float lift = liftMax * (0.9 + 1.1 * q);\n                vector P = cen + dirC * (rr + w + standMin + lift);\n                P.z += rr * 0.5 * nzc;\n\n                if (k == 0) P = lerp(B, P, 0.45);\n                P = push_out(P, dirC, w + standMin);\n\n                push(ptsAll, P);\n                push(wAll, w);\n                push(cdAll, lerp(set(0.85, 0.92, 1.0), hue, smooth(0.1, 1.0, q)));\n            }\n            push(cStart, tIdx);\n            push(cLen, csteps);\n        }\n    }\n}\n\n// final safety sweep: brute-force any vertex still inside the gun\nfor (int i = 0; i < len(ptsAll); i++) {\n    int guard = 0;\n    while (sdf_at(ptsAll[i]) < 0.0015 && guard < 16) {\n        vector g = volumegradient(1, \"surface\", ptsAll[i]);\n        float gl = length(g);\n        vector stepv = gl > 1.0e-6 ? g / gl : set(0.0, 0.0, 1.0);\n        ptsAll[i] += stepv * 0.004;\n        guard++;\n    }\n}\n// self check\nfloat mnD = 1.0e9;\nint nbad = 0;\nfor (int i = 0; i < len(ptsAll); i++) {\n    float d = sdf_at(ptsAll[i]);\n    mnD = min(mnD, d);\n    if (d < 0.0) nbad++;\n}\nf@build_min_sdf = mnD;\ni@build_bad = nbad;\ni@build_total = len(ptsAll);\n\n// ============================================================== phase B: emit\nint gun_prims = nprimitives(0);\nint gun_points = npoints(0);\nfor (int i = gun_prims - 1; i >= 0; i--) removeprim(0, i, 0);\nfor (int i = gun_points - 1; i >= 0; i--) removepoint(0, i);\n\nfor (int c = 0; c < len(cStart); c++) {\n    int st = cStart[c];\n    int n = cLen[c];\n    if (n < 2) continue;\n    int prim = -1;\n    vector lastGood = set(0.0, 0.0, 0.0);\n    for (int i = 0; i < n; i++) {\n        vector P = ptsAll[st + i];\n        // hard guarantee: never emit a vertex inside the gun\n        if (sdf_at(P) < 0.0005) {\n            if (prim < 0) continue;\n            P = lastGood;\n        }\n        if (prim < 0) prim = addprim(0, \"polyline\");\n        int pt = addpoint(0, P);\n        setpointattrib(0, \"width\", pt, wAll[st + i]);\n        setpointattrib(0, \"Cd\", pt, cdAll[st + i]);\n        addvertex(0, prim, pt);\n        lastGood = P;\n    }\n}\n"
+   },
+   {
+    "name": "arc_tubes",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "0",
+    "snippet": "\nint sides = max(chi(\"sides\"), 3);\nint npr = nprimitives(0);\nint orig_pts = npoints(0);\nfor (int p = npr - 1; p >= 0; p--) {\n    int pts[] = primpoints(0, p);\n    int n = len(pts);\n    if (n >= 2) {\n        int base = npoints(0);\n        vector prevN = set(0.0, 0.0, 0.0);\n        for (int i = 0; i < n; i++) {\n            vector P  = point(0, \"P\", pts[i]);\n            float  w  = point(0, \"width\", pts[i]);\n            vector Cd = point(0, \"Cd\", pts[i]);\n            if (w <= 0.0) w = 0.0003;\n            vector T;\n            if (i == 0)        T = point(0, \"P\", pts[1]) - P;\n            else if (i == n-1) T = P - point(0, \"P\", pts[n-2]);\n            else               T = point(0, \"P\", pts[i+1]) - point(0, \"P\", pts[i-1]);\n            float tl = length(T);\n            T = tl > 1.0e-8 ? T / tl : set(0.0, 0.0, 1.0);\n            vector N;\n            if (i == 0) {\n                vector ref = abs(T.y) > 0.9 ? set(1.0, 0.0, 0.0) : set(0.0, 1.0, 0.0);\n                N = ref - T * dot(ref, T);\n            } else {\n                N = prevN - T * dot(prevN, T);\n            }\n            float nl = length(N);\n            N = nl > 1.0e-8 ? N / nl : set(0.0, 1.0, 0.0);\n            vector B = cross(T, N);\n            prevN = N;\n            int cur_first = base + i * sides;\n            for (int k = 0; k < sides; k++) {\n                float aa = 6.2831853 * (float(k) + 0.5) / float(sides);\n                vector off = (cos(aa) * N + sin(aa) * B) * w;\n                int rp = addpoint(0, P + off);\n                setpointattrib(0, \"Cd\", rp, Cd);\n                if (w > 1.0e-7) setpointattrib(0, \"N\", rp, off / w);\n            }\n            if (i > 0) {\n                int prev_first = base + (i - 1) * sides;\n                for (int k = 0; k < sides; k++) {\n                    int k2 = (k + 1) % sides;\n                    int quad = addprim(0, \"poly\");\n                    addvertex(0, quad, prev_first + k);\n                    addvertex(0, quad, cur_first + k);\n                    addvertex(0, quad, cur_first + k2);\n                    addvertex(0, quad, prev_first + k2);\n                }\n            }\n        }\n    }\n    removeprim(0, p, 0);\n}\nfor (int i = orig_pts - 1; i >= 0; i--) removepoint(0, i);\n"
+   },
+   {
+    "name": "assign_electric_material",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "1",
+    "snippet": "s@shop_materialpath = \"/mat/ElectricArc\";"
+   },
+   {
+    "name": "OUT_ElectricArcs",
+    "type": "null",
+    "flags": {
+     "display": true,
+     "render": true
+    }
+   }
+  ],
+  "UE_ArcPOP": [
+   {
+    "name": "sheath_line",
+    "type": "line",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "emitter_birth_shape",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "2",
+    "snippet": "\n// emitter points: put each one somewhere on the sheath, at its own azimuth, so\n// births are spread over the whole barrel\nfloat AXIS_X = 0.00240;\nfloat AXIS_Y = 0.06500;\nfloat BINW   = 0.01000;\nfloat ROF[46] = { 0.2074, 0.2074, 0.2004, 0.2004, 0.2002, 0.1994, 0.1946, 0.1930, 0.0816, 0.0725, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0721, 0.0778, 0.0778, 0.0778, 0.0759, 0.0721, 0.0721, 0.0721, 0.0705, 0.0658, 0.0658, 0.0467, 0.0460, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147 };\n\nfloat zt = clamp(@P.z, 0.0, BINW * float(46 - 1));\n// a share of the emitters sits right at the muzzle, so there is discharge there\nif (@ptnum < 56) {\n    zt = 0.368 + 0.046 * rand(@ptnum * 5.1 + 3.3);\n}\nint bi = clamp(int(zt / BINW), 0, 46 - 2);\nfloat fr = clamp((zt - float(bi) * BINW) / BINW, 0.0, 1.0);\nfloat r_out = lerp(ROF[bi], ROF[bi + 1], fr);\n\nfloat az = rand(@ptnum * 1.31 + 0.7) * 6.2831853;\nfloat rr = r_out + 0.004 + 0.012 * rand(@ptnum * 3.7 + 1.9);\n// at the muzzle the arcs are thrown a little further out\nif (@ptnum < 56) {\n    rr = r_out + 0.008 + 0.030 * rand(@ptnum * 6.3 + 0.5);\n}\n@P.x = AXIS_X + cos(az) * rr;\n@P.y = AXIS_Y + sin(az) * rr;\n@P = set(@P.x, @P.y, zt + (rand(@ptnum * 9.1) - 0.5) * 0.006);\n// small birth velocity; arc_forces sets the real motion every step\nv@v = set(0.0, 0.0, 0.45 + 0.25 * rand(@ptnum * 2.3));\n@pscale = 1.0;\n"
+   },
+   {
+    "name": "popnet",
+    "type": "dopnet",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "children": [
+     "output:output",
+     "popsolver:popsolver::2.0",
+     "popobject:popobject",
+     "pop_chain:merge",
+     "source:popsource::2.0",
+     "arc_forces:popwrangle",
+     "life_kill:popkill"
+    ]
+   },
+   {
+    "name": "arc_trails",
+    "type": "trail",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "rifle_reference",
+    "type": "object_merge",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "gun_sdf",
+    "type": "vdbfrompolygons",
+    "flags": {
+     "display": false,
+     "render": false
+    }
+   },
+   {
+    "name": "arc_shaping",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "2",
+    "snippet": "\n// point wrangle over the particle trails: 0 = trails, 1 = rifle, 2 = rifle SDF\nfloat maxage = 0.62000;\nfloat age = @age;\nfloat t   = clamp(age / maxage, 0.0, 1.0);   // 0 = just born, 1 = dying\n\n// global grow / retract envelope so frame 1 and frame 160 both read as quiet\nfloat fi = clamp((@Frame - 1.0) / 20.0, 0.0, 1.0);\nfloat fo = clamp((152.0 - @Frame) / 18.0, 0.0, 1.0);\nfloat fade = (fi * fi * (3.0 - 2.0 * fi)) * (fo * fo * (3.0 - 2.0 * fo));\n\n// per-arc flicker so no two strands are identical\nfloat fl = 0.65 + 0.35 * rand(@ptnum * 0.731 + @Frame * 0.317);\n// hold the width along the whole strand and only taper the two tips, otherwise\n// every young (thick) particle piles up into one blown out blob near the root\nfloat grow = smooth(0.0, 0.06, t) * smooth(0.0, 0.10, 1.0 - t);\nfloat w = chf(\"root_radius\") * (0.30 + 0.70 * grow) * fl * fade;\nw = max(w, 0.00002);\nf@width = w;\n\n// keep the strand clear of the gun: push it out along the SDF gradient\nfloat need = w + chf(\"standoff\");\nfloat d = volumesample(2, \"surface\", @P);\nint guard = 0;\nwhile (d < need && guard < 28) {\n    vector g = volumegradient(2, \"surface\", @P);\n    float gl = length(g);\n    vector dir = gl > 1.0e-6 ? g / gl : set(0.0, 0.0, 1.0);\n    @P += dir * max(need - d, 0.0012);\n    d = volumesample(2, \"surface\", @P);\n    guard++;\n}\n\n// deep blue at the tail, white hot at the freshly struck head\nv@Cd = lerp(set(0.18, 0.48, 1.0), set(0.82, 0.92, 1.0), pow(t, 2.0));\n"
+   },
+   {
+    "name": "arc_tubes",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "0",
+    "snippet": "\nint sides = max(chi(\"sides\"), 3);\nint npr = nprimitives(0);\nint orig_pts = npoints(0);\nfor (int p = npr - 1; p >= 0; p--) {\n    int pts[] = primpoints(0, p);\n    int n = len(pts);\n    if (n >= 2) {\n        int base = npoints(0);\n        vector prevN = set(0.0, 0.0, 0.0);\n        for (int i = 0; i < n; i++) {\n            vector P  = point(0, \"P\", pts[i]);\n            float  w  = point(0, \"width\", pts[i]);\n            vector Cd = point(0, \"Cd\", pts[i]);\n            if (w <= 0.0) w = 0.0003;\n            vector T;\n            if (i == 0)        T = point(0, \"P\", pts[1]) - P;\n            else if (i == n-1) T = P - point(0, \"P\", pts[n-2]);\n            else               T = point(0, \"P\", pts[i+1]) - point(0, \"P\", pts[i-1]);\n            float tl = length(T);\n            T = tl > 1.0e-8 ? T / tl : set(0.0, 0.0, 1.0);\n            vector N;\n            if (i == 0) {\n                vector ref = abs(T.y) > 0.9 ? set(1.0, 0.0, 0.0) : set(0.0, 1.0, 0.0);\n                N = ref - T * dot(ref, T);\n            } else {\n                N = prevN - T * dot(prevN, T);\n            }\n            float nl = length(N);\n            N = nl > 1.0e-8 ? N / nl : set(0.0, 1.0, 0.0);\n            vector B = cross(T, N);\n            prevN = N;\n            int cur_first = base + i * sides;\n            for (int k = 0; k < sides; k++) {\n                float aa = 6.2831853 * (float(k) + 0.5) / float(sides);\n                vector off = (cos(aa) * N + sin(aa) * B) * w;\n                int rp = addpoint(0, P + off);\n                setpointattrib(0, \"Cd\", rp, Cd);\n                if (w > 1.0e-7) setpointattrib(0, \"N\", rp, off / w);\n            }\n            if (i > 0) {\n                int prev_first = base + (i - 1) * sides;\n                for (int k = 0; k < sides; k++) {\n                    int k2 = (k + 1) % sides;\n                    int quad = addprim(0, \"poly\");\n                    addvertex(0, quad, prev_first + k);\n                    addvertex(0, quad, cur_first + k);\n                    addvertex(0, quad, cur_first + k2);\n                    addvertex(0, quad, prev_first + k2);\n                }\n            }\n        }\n    }\n    removeprim(0, p, 0);\n}\nfor (int i = orig_pts - 1; i >= 0; i--) removepoint(0, i);\n"
+   },
+   {
+    "name": "assign_electric_material",
+    "type": "attribwrangle",
+    "flags": {
+     "display": false,
+     "render": false
+    },
+    "class": "1",
+    "snippet": "s@shop_materialpath = \"/mat/ElectricArc\";"
+   },
+   {
+    "name": "OUT_ArcPOP",
+    "type": "null",
+    "flags": {
+     "display": true,
+     "render": true
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,659 @@
+
+=== /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter
+   ai_controller_class                Class                  /Script/AIModule.AIController
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   base_eye_height                    float                  64.0
+   can_affect_navigation_generation   bool                   False
+   can_be_damaged                     bool                   True
+   capsule_component                  CapsuleComponent       /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:CollisionCylinder
+   character_movement                 CharacterMovementComponent /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:CharMoveComp
+   controller_class                   Class                  /Script/AIModule.AIController
+   crouched_eye_height                float                  32.0
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_camera_component      CameraComponent        /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:First Person Camera
+   first_person_mesh                  SkeletalMeshComponent  /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   True
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_crouched                        bool                   False
+   is_spatially_loaded                bool                   True
+   jump_current_count                 int                    0
+   jump_current_count_pre_jump        int                    0
+   jump_force_time_remaining          float                  0.0
+   jump_key_hold_time                 float                  0.0
+   jump_max_count                     int                    1
+   jump_max_hold_time                 float                  0.0
+   life_span                          float                  0.0
+   mesh                               SkeletalMeshComponent  /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:CharacterMesh0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pressed_jump                       bool                   False
+   proxy_jump_force_started_time      float                  0.0
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   True
+   root_component                     CapsuleComponent       /Game/FirstPerson/Blueprints/BP_FirstPersonCharacter.Default__BP_FirstPersonCharacter_C:CollisionCylinder
+   sprite_scale                       float                  1.0
+   use_controller_rotation_pitch      bool                   False
+   use_controller_rotation_roll       bool                   False
+   use_controller_rotation_yaw        bool                   True
+   was_jumping                        bool                   False
+
+=== /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter
+   ai_controller_class                Class                  /Script/AIModule.AIController
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   base_eye_height                    float                  64.0
+   can_affect_navigation_generation   bool                   False
+   can_be_damaged                     bool                   True
+   capsule_component                  CapsuleComponent       /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:CollisionCylinder
+   character_movement                 CharacterMovementComponent /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:CharMoveComp
+   controller_class                   Class                  /Script/AIModule.AIController
+   crouched_eye_height                float                  32.0
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_camera_component      CameraComponent        /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:First Person Camera
+   first_person_mesh                  SkeletalMeshComponent  /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   True
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_crouched                        bool                   False
+   is_spatially_loaded                bool                   True
+   jump_current_count                 int                    0
+   jump_current_count_pre_jump        int                    0
+   jump_force_time_remaining          float                  0.0
+   jump_key_hold_time                 float                  0.0
+   jump_max_count                     int                    1
+   jump_max_hold_time                 float                  0.0
+   life_span                          float                  0.0
+   mesh                               SkeletalMeshComponent  /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:CharacterMesh0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pawn_noise_emitter                 PawnNoiseEmitterComponent /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:Pawn Noise Emitter
+   pressed_jump                       bool                   False
+   proxy_jump_force_started_time      float                  0.0
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   True
+   root_component                     CapsuleComponent       /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.Default__BP_FirstPersonRifleCharacter_C:CollisionCylinder
+   sprite_scale                       float                  1.0
+   use_controller_rotation_pitch      bool                   False
+   use_controller_rotation_roll       bool                   False
+   use_controller_rotation_yaw        bool                   True
+   was_jumping                        bool                   False
+
+=== /Game/FirstPerson/Blueprints/BP_FirstPersonShooterGameMode
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   False
+   custom_time_dilation               float                  1.0
+   default_pawn_class                 BlueprintGeneratedClass /Game/FirstPerson/Blueprints/BP_FirstPersonRifleCharacter.BP_FirstPersonRifleCharacter_C
+   enable_auto_lod_generation         bool                   False
+   find_camera_component_when_view_target bool                   True
+   game_session_class                 Class                  /Script/Engine.GameSession
+   game_state_class                   Class                  /Script/Engine.GameStateBase
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   True
+   hud_class                          Class                  /Script/UE_ArtEffect_Burn.ArtEffectCrosshairHUD
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   False
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  10.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pauseable                          bool                   True
+   player_controller_class            BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/BP_ShooterPlayerController.BP_ShooterPlayerController_C
+   player_state_class                 Class                  /Script/Engine.PlayerState
+   replay_spectator_player_controller_class Class                  /Script/Engine.PlayerController
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   server_stat_replicator_class       Class                  /Script/Engine.ServerStatReplicator
+   spectator_class                    Class                  /Script/Engine.SpectatorPawn
+   sprite_scale                       float                  1.0
+   start_players_as_spectators        bool                   False
+   use_seamless_travel                bool                   False
+
+=== /Game/Variant_Horror/Blueprints/BP_HorrorCharacter
+   ai_controller_class                Class                  /Script/AIModule.AIController
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   base_eye_height                    float                  64.0
+   can_affect_navigation_generation   bool                   False
+   can_be_damaged                     bool                   True
+   capsule_component                  CapsuleComponent       /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:CollisionCylinder
+   character_movement                 CharacterMovementComponent /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:CharMoveComp
+   controller_class                   Class                  /Script/AIModule.AIController
+   crouched_eye_height                float                  32.0
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_camera_component      CameraComponent        /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:First Person Camera
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   True
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_crouched                        bool                   False
+   is_spatially_loaded                bool                   True
+   jump_current_count                 int                    0
+   jump_current_count_pre_jump        int                    0
+   jump_force_time_remaining          float                  0.0
+   jump_key_hold_time                 float                  0.0
+   jump_max_count                     int                    1
+   jump_max_hold_time                 float                  0.0
+   life_span                          float                  0.0
+   mesh                               SkeletalMeshComponent  /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:CharacterMesh0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pressed_jump                       bool                   False
+   proxy_jump_force_started_time      float                  0.0
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   True
+   root_component                     CapsuleComponent       /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:CollisionCylinder
+   spot_light                         SpotLightComponent     /Game/Variant_Horror/Blueprints/BP_HorrorCharacter.Default__BP_HorrorCharacter_C:SpotLight
+   sprite_scale                       float                  1.0
+   use_controller_rotation_pitch      bool                   False
+   use_controller_rotation_roll       bool                   False
+   use_controller_rotation_yaw        bool                   True
+   was_jumping                        bool                   False
+
+=== /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController
+   ai_perception                      AIPerceptionComponent  /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController.Default__BP_ShooterAIController_C:AIPerception
+   allow_strafe                       bool                   False
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   False
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   True
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   True
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController.Default__BP_ShooterAIController_C:TransformComponent0
+   set_control_rotation_from_pawn_orientation bool                   True
+   skip_extra_los_checks              bool                   True
+   skip_root_component_update         bool                   False
+   sprite_scale                       float                  1.0
+   start_ai_logic_on_possess          bool                   False
+   state_tree_ai                      StateTreeAIComponent   /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController.Default__BP_ShooterAIController_C:StateTreeAI
+   stop_ai_logic_on_unposses          bool                   True
+   wants_player_state                 bool                   False
+
+=== /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC
+   ai_controller_class                BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController.BP_ShooterAIController_C
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   base_eye_height                    float                  64.0
+   can_affect_navigation_generation   bool                   False
+   can_be_damaged                     bool                   True
+   capsule_component                  CapsuleComponent       /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:CollisionCylinder
+   character_movement                 CharacterMovementComponent /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:CharMoveComp
+   controller_class                   BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/AI/BP_ShooterAIController.BP_ShooterAIController_C
+   crouched_eye_height                float                  32.0
+   current_hp                         float                  100.0
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_camera_component      CameraComponent        /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:First Person Camera
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   True
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_crouched                        bool                   False
+   is_spatially_loaded                bool                   True
+   jump_current_count                 int                    0
+   jump_current_count_pre_jump        int                    0
+   jump_force_time_remaining          float                  0.0
+   jump_key_hold_time                 float                  0.0
+   jump_max_count                     int                    1
+   jump_max_hold_time                 float                  0.0
+   life_span                          float                  0.0
+   mesh                               SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:CharacterMesh0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pressed_jump                       bool                   False
+   proxy_jump_force_started_time      float                  0.0
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   True
+   root_component                     CapsuleComponent       /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.Default__BP_ShooterNPC_C:CollisionCylinder
+   sprite_scale                       float                  1.0
+   use_controller_rotation_pitch      bool                   False
+   use_controller_rotation_roll       bool                   False
+   use_controller_rotation_yaw        bool                   False
+   was_jumping                        bool                   False
+
+=== /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPCSpawner
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   initial_spawn_delay                float                  5.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   npc_class                          BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPC.BP_ShooterNPC_C
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   respawn_delay                      float                  5.0
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPCSpawner.Default__BP_ShooterNPCSpawner_C:Root
+   spawn_capsule                      CapsuleComponent       /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPCSpawner.Default__BP_ShooterNPCSpawner_C:Spawn Capsule
+   spawn_count                        int                    1
+   spawn_direction                    ArrowComponent         /Game/Variant_Shooter/Blueprints/AI/BP_ShooterNPCSpawner.Default__BP_ShooterNPCSpawner_C:Spawn Direction
+   sprite_scale                       float                  1.0
+
+=== /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter
+   ai_controller_class                Class                  /Script/AIModule.AIController
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   base_eye_height                    float                  64.0
+   can_affect_navigation_generation   bool                   False
+   can_be_damaged                     bool                   True
+   capsule_component                  CapsuleComponent       /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:CollisionCylinder
+   character_movement                 CharacterMovementComponent /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:CharMoveComp
+   controller_class                   Class                  /Script/AIModule.AIController
+   crouched_eye_height                float                  32.0
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_camera_component      CameraComponent        /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:First Person Camera
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   True
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_crouched                        bool                   False
+   is_spatially_loaded                bool                   True
+   jump_current_count                 int                    0
+   jump_current_count_pre_jump        int                    0
+   jump_force_time_remaining          float                  0.0
+   jump_key_hold_time                 float                  0.0
+   jump_max_count                     int                    1
+   jump_max_hold_time                 float                  0.0
+   life_span                          float                  0.0
+   mesh                               SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:CharacterMesh0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pawn_noise_emitter                 PawnNoiseEmitterComponent /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:Pawn Noise Emitter
+   pressed_jump                       bool                   False
+   proxy_jump_force_started_time      float                  0.0
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   True
+   root_component                     CapsuleComponent       /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.Default__BP_ShooterCharacter_C:CollisionCylinder
+   sprite_scale                       float                  1.0
+   use_controller_rotation_pitch      bool                   False
+   use_controller_rotation_roll       bool                   False
+   use_controller_rotation_yaw        bool                   True
+   was_jumping                        bool                   False
+
+=== /Game/Variant_Shooter/Blueprints/BP_ShooterGameMode
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   False
+   custom_time_dilation               float                  1.0
+   default_pawn_class                 BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/BP_ShooterCharacter.BP_ShooterCharacter_C
+   enable_auto_lod_generation         bool                   False
+   find_camera_component_when_view_target bool                   True
+   game_session_class                 Class                  /Script/Engine.GameSession
+   game_state_class                   Class                  /Script/Engine.GameStateBase
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   True
+   hud_class                          Class                  /Script/Engine.HUD
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   False
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  10.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   pauseable                          bool                   True
+   player_controller_class            BlueprintGeneratedClass /Game/Variant_Shooter/Blueprints/BP_ShooterPlayerController.BP_ShooterPlayerController_C
+   player_state_class                 Class                  /Script/Engine.PlayerState
+   replay_spectator_player_controller_class Class                  /Script/Engine.PlayerController
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   server_stat_replicator_class       Class                  /Script/Engine.ServerStatReplicator
+   spectator_class                    Class                  /Script/Engine.SpectatorPawn
+   sprite_scale                       float                  1.0
+   start_players_as_spectators        bool                   False
+   use_seamless_travel                bool                   False
+
+=== /Game/Variant_Shooter/Blueprints/BP_ShooterPlayerController
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   False
+   cheat_class                        Class                  /Script/Engine.CheatManager
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   enable_click_events                bool                   False
+   enable_motion_controls             bool                   True
+   enable_mouse_over_events           bool                   False
+   enable_streaming_source            bool                   True
+   enable_touch_events                bool                   True
+   enable_touch_over_events           bool                   False
+   find_camera_component_when_view_target bool                   True
+   force_feedback_enabled             bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   True
+   hit_result_trace_distance          float                  100000.0
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  3.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   True
+   player_camera_class                Class                  /Script/UE_ArtEffect_Burn.UE_ArtEffect_BurnCameraManager
+   player_camera_manager_class        Class                  /Script/UE_ArtEffect_Burn.UE_ArtEffect_BurnCameraManager
+   player_is_waiting                  bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/BP_ShooterPlayerController.Default__BP_ShooterPlayerController_C:TransformComponent0
+   should_perform_full_tick_when_paused bool                   False
+   show_mouse_cursor                  bool                   False
+   smooth_target_view_rotation_speed  float                  20.0
+   sprite_scale                       float                  1.0
+   streaming_source_should_activate   bool                   True
+   streaming_source_should_block_on_slow_streaming bool                   True
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterPickup
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   mesh                               StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterPickup.Default__BP_ShooterPickup_C:Mesh
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterPickup.Default__BP_ShooterPickup_C:Root
+   sphere_collision                   SphereComponent        /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterPickup.Default__BP_ShooterPickup_C:Sphere Collision
+   sprite_scale                       float                  1.0
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   beam_light_end                     PointLightComponent    /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:BeamLightEnd
+   beam_volume_post_process           PostProcessComponent   /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:BeamVolumePostProcess
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   laser_beam                         StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:LaserBeam
+   laser_beam_cross                   StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:LaserBeamCross
+   laser_bolt_mesh                    ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:LaserBoltMesh
+   laser_bolt_trail                   ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:LaserBoltTrail
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   muzzle_lightning                   LightningArcComponent  /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:MuzzleLightning
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:Root
+   sprite_scale                       float                  1.0
+   third_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase.Default__BP_ShooterWeaponBase_C:Third Person Mesh
+   RESTORED spawn_muzzle_fx = True
+   RESTORED beam_light_end = ['hidden']
+   RESTORED beam_volume_post_process = ['hidden']
+   RESTORED laser_beam = ['hidden']
+   RESTORED laser_beam_cross = ['hidden']
+   RESTORED laser_bolt_mesh = ['hidden']
+   RESTORED laser_bolt_trail = ['hidden']
+   saved /Game/Variant_Shooter/Blueprints/Pickups/BP_ShooterWeaponBase 7 restores
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterGrenadeExplosion
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   sprite_scale                       float                  1.0
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Bullet
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   True
+   collision_component                SphereComponent        /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Bullet.Default__BP_ShooterProjectile_Bullet_C:Collision Component
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   projectile_movement                ProjectileMovementComponent /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Bullet.Default__BP_ShooterProjectile_Bullet_C:Projectile Movement
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SphereComponent        /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Bullet.Default__BP_ShooterProjectile_Bullet_C:Collision Component
+   sprite_scale                       float                  1.0
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Grenade
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   can_be_damaged                     bool                   True
+   collision_component                SphereComponent        /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Grenade.Default__BP_ShooterProjectile_Grenade_C:Collision Component
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   projectile_movement                ProjectileMovementComponent /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Grenade.Default__BP_ShooterProjectile_Grenade_C:Projectile Movement
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SphereComponent        /Game/Variant_Shooter/Blueprints/Pickups/Projectiles/BP_ShooterProjectile_Grenade.Default__BP_ShooterProjectile_Grenade_C:Collision Component
+   sprite_scale                       float                  1.0
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   beam_light_end                     PointLightComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:BeamLightEnd
+   beam_volume_post_process           PostProcessComponent   /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:BeamVolumePostProcess
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   laser_beam                         StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:LaserBeam
+   laser_beam_cross                   StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:LaserBeamCross
+   laser_bolt_mesh                    ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:LaserBoltMesh
+   laser_bolt_trail                   ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:LaserBoltTrail
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   muzzle_lightning                   LightningArcComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:MuzzleLightning
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:Root
+   sprite_scale                       float                  1.0
+   third_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher.Default__BP_ShooterWeapon_GrenadeLauncher_C:Third Person Mesh
+   RESTORED beam_light_end = ['hidden']
+   RESTORED beam_volume_post_process = ['hidden']
+   RESTORED laser_beam = ['hidden']
+   RESTORED laser_beam_cross = ['hidden']
+   RESTORED laser_bolt_mesh = ['hidden']
+   RESTORED laser_bolt_trail = ['hidden']
+   saved /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_GrenadeLauncher 7 restores
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   beam_light_end                     PointLightComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:BeamLightEnd
+   beam_volume_post_process           PostProcessComponent   /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:BeamVolumePostProcess
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   laser_beam                         StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:LaserBeam
+   laser_beam_cross                   StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:LaserBeamCross
+   laser_bolt_mesh                    ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:LaserBoltMesh
+   laser_bolt_trail                   ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:LaserBoltTrail
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   muzzle_lightning                   LightningArcComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:MuzzleLightning
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:Root
+   sprite_scale                       float                  1.0
+   third_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol.Default__BP_ShooterWeapon_Pistol_C:Third Person Mesh
+   RESTORED beam_light_end = ['hidden']
+   RESTORED beam_volume_post_process = ['hidden']
+   RESTORED laser_beam = ['hidden']
+   RESTORED laser_beam_cross = ['hidden']
+   RESTORED laser_bolt_mesh = ['hidden']
+   RESTORED laser_bolt_trail = ['hidden']
+   saved /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Pistol 7 restores
+
+=== /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle
+   always_relevant                    bool                   False
+   auto_destroy_when_finished         bool                   False
+   beam_light_end                     PointLightComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:BeamLightEnd
+   beam_volume_post_process           PostProcessComponent   /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:BeamVolumePostProcess
+   can_be_damaged                     bool                   True
+   custom_time_dilation               float                  1.0
+   enable_auto_lod_generation         bool                   True
+   find_camera_component_when_view_target bool                   True
+   first_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:First Person Mesh
+   generate_overlap_events_during_level_streaming bool                   False
+   hidden                             bool                   False
+   initial_life_span                  float                  0.0
+   is_spatially_loaded                bool                   True
+   laser_beam                         StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:LaserBeam
+   laser_beam_cross                   StaticMeshComponent    /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:LaserBeamCross
+   laser_bolt_mesh                    ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:LaserBoltMesh
+   laser_bolt_trail                   ProceduralMeshComponent /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:LaserBoltTrail
+   life_span                          float                  0.0
+   min_net_update_frequency           float                  2.0
+   muzzle_lightning                   LightningArcComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:MuzzleLightning
+   net_cull_distance_squared          float                  225000000.0
+   net_priority                       float                  1.0
+   net_update_frequency               float                  100.0
+   net_use_owner_relevancy            bool                   False
+   only_relevant_to_owner             bool                   False
+   replicate_using_registered_sub_object_list bool                   False
+   replicates                         bool                   False
+   root_component                     SceneComponent         /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:Root
+   sprite_scale                       float                  1.0
+   third_person_mesh                  SkeletalMeshComponent  /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle.Default__BP_ShooterWeapon_Rifle_C:Third Person Mesh
+   RESTORED beam_light_end = ['hidden']
+   RESTORED beam_volume_post_process = ['hidden']
+   RESTORED laser_beam = ['hidden']
+   RESTORED laser_beam_cross = ['hidden']
+   RESTORED laser_bolt_mesh = ['hidden']
+   RESTORED laser_bolt_trail = ['hidden']
+   saved /Game/Variant_Shooter/Blueprints/Pickups/Weapons/BP_ShooterWeapon_Rifle 7 restores
+
+done, restore with FX_RESTORE=1

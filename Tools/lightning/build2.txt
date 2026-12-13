@@ -1,0 +1,33 @@
+﻿Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UE_ArtEffect_BurnEditor Win64 Development -Project=E:\UE_ArtEffect_Burn\UE_ArtEffect_Burn.uproject -WaitMutex -FromMsBuild
+Log file: C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (14 physical cores, 20 logical cores)
+  Executing up to 14 processes, one per physical core
+  Requested 1.5 GB memory per action, 18.15 GB available: limiting max parallel actions to 12
+UbaServer - Listening on 0.0.0.0:1345
+UHT compiled-in object format Default
+Building UE_ArtEffect_BurnEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\ue\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35216 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from UE_ArtEffect_Burn unity file: ArtEffectCrosshairHUD.cpp, UE_ArtEffect_Burn.cpp, UE_ArtEffect_BurnCameraManager.cpp, UE_ArtEffect_BurnCharacter.cpp, UE_ArtEffect_BurnGameMode.cpp, UE_ArtEffect_BurnPlayerController.cpp, HorrorCharacter.cpp, HorrorGameMode.cpp, HorrorPlayerController.cpp, HorrorUI.cpp, LeanCameraModifier.cpp, ShooterCharacter.cpp, ShooterGameMode.cpp, ShooterPlayerController.cpp, EnvQueryContext_Target.cpp, ShooterAIController.cpp, ShooterNPC.cpp, ShooterNPCSpawner.cpp, ShooterStateTreeUtility.cpp, ShooterBulletCounterUI.cpp, ShooterUI.cpp, LightningArcComponent.cpp, ShooterHUD.cpp, ShooterPickup.cpp, ShooterProjectile.cpp, ShooterWeapon.cpp, ShooterWeaponHolder.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 31.84 GB physical, 28.65 GB/63.68 GB committed
+  UBA Storage capacity 40 GB
+[1/6] Compile [x64] LightningArcComponent.cpp
+E:\UE_ArtEffect_Burn\Source\UE_ArtEffect_Burn\Variant_Shooter\Weapons\LightningArcComponent.cpp(25,1): error C2512: “UProceduralMeshComponent”: 没有合适的默认构造函数可用
+{
+^
+D:\ue\UE_5.8\Engine\Plugins\Runtime\ProceduralMeshComponent\Source\ProceduralMeshComponent\Public\ProceduralMeshComponent.h(149,7): note: 参见“UProceduralMeshComponent”的声明
+class UProceduralMeshComponent : public UMeshComponent, public IInterface_CollisionDataProvider
+      ^
+[2/6] Compile [x64] Module.UE_ArtEffect_Burn.cpp
+[3/6] Compile [x64] ShooterWeapon.cpp
+Total time in Unreal Build Accelerator local executor: 4.61 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 6.58 seconds
+Trace written to file C:\Users\BH20250611\AppData\Local\UnrealBuildTool\Trace.uba with size 5.9kb

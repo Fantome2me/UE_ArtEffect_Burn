@@ -1,0 +1,21 @@
+{
+ "ok": [
+  "frame 50",
+  "play range",
+  "frame range",
+  "materials",
+  "bloom",
+  "bloom intensity",
+  "bloom threshold",
+  "bloom scale",
+  "headlight",
+  "ambient occlusion",
+  "hdr",
+  "current node",
+  "frame all",
+  "network pwd",
+  "save"
+ ],
+ "fail": [],
+ "saved": "C:/Users/BH20250611/Desktop/Houdini_flash.hip"
+}
